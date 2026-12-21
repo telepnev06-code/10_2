@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>задание 2</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <form id="form">
+        <input type="text" id="name" placeholder="Имя"><br>
+        <input type="password" id="password" placeholder="Пароль"><br>
+        <button type="submit">отправить</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script>
+        $("#name").blur(function () {
+            if ($(this).val() === "") {
+                $(this).css("border", "2px solid red");
+            } else {
+                $(this).css("border", "");
+            }
+        });
+
+        $("#form").submit(function (e) {
+            e.preventDefault();
+            $("#result").text("Привет, " + $("#name").val() + "!");
+        });
+    </script>
+</body>
+</html>
